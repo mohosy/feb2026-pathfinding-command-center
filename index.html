@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pathfinding Command Center</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Pathfinding Command Center</h1>
+    <p>Interactive A* visualizer with edit modes, obstacle generation, and speed controls.</p>
+  </header>
+
+  <main>
+    <section class="panel left">
+      <h2>Tools</h2>
+      <div class="modes">
+        <button data-mode="start" class="active">Place Start</button>
+        <button data-mode="end">Place End</button>
+        <button data-mode="wall">Draw Walls</button>
+        <button data-mode="erase">Erase</button>
+      </div>
+      <label>Speed <input id="speed" type="range" min="10" max="300" value="70" /></label>
+      <div class="actions">
+        <button id="run">Run A*</button>
+        <button id="randomize">Random Obstacles</button>
+        <button id="clearPath">Clear Path</button>
+        <button id="reset">Reset Grid</button>
+      </div>
+      <article class="stats">
+        <p>Visited: <strong id="visitedCount">0</strong></p>
+        <p>Path Length: <strong id="pathCount">0</strong></p>
+        <p>Status: <strong id="status">Ready</strong></p>
+      </article>
+      <p class="legend">
+        <span class="chip start"></span>Start
+        <span class="chip end"></span>End
+        <span class="chip wall"></span>Wall
+        <span class="chip seen"></span>Visited
+        <span class="chip path"></span>Shortest Path
+      </p>
+    </section>
+
+    <section class="panel right">
+      <div id="grid" aria-label="Pathfinding grid"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
